@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: BRANCH-SERVICE
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/branch_db?createDatabaseIfNotExist=true
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  address: 127.0.0.1
+  port: 9004
+
+eureka:
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
